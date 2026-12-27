@@ -225,28 +225,6 @@ See [`docs/IMPLEMENTATION_STEPS.md`](./docs/IMPLEMENTATION_STEPS.md) for the com
 
 The implementation scripts pin Wazuh components to **4.14.12** and the custom rules target the Wazuh 4.14.x Sysmon rule hierarchy. Revalidate the rules before using a different major Wazuh version.
 
-## Verify the three required alerts
-
-Run the following commands from an elevated PowerShell session in the repository root:
-
-```powershell
-.\scripts\windows\Verify-Lab.ps1
-.\scripts\windows\Generate-LabEvents.ps1
-.\scripts\windows\Verify-RequiredRules.ps1
-```
-
-The test generator creates benign events, including multiple HTTPS HEAD requests from one `curl.exe` process and a temporary scheduled task with a harmless action. It does not upload files or deploy a keylogger.
-
-In the Wazuh Dashboard, select the `wazuh-alerts-*` data view, choose a time range containing the test, and search each rule separately:
-
-```text
-rule.id:100102
-rule.id:100103
-rule.id:100108
-```
-
-A source event must exist before Wazuh can create an alert from it. See [`docs/AUDIT_FINDINGS.md`](./docs/AUDIT_FINDINGS.md) and [`docs/IMPLEMENTATION_STEPS.md`](./docs/IMPLEMENTATION_STEPS.md) for troubleshooting.
-
 ## Privacy, safety, and limitations
 
 - **No keylogger is installed or included.** This project does not capture keystrokes, passwords, typed text, or screenshots of user activity.
