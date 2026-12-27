@@ -39,14 +39,6 @@ flowchart LR
 
 Rule `100100` is an internal level-1 helper with `no_log`. It is not expected to appear in the Alerts list.
 
-## Why 100102, 100103 and 100108 were not appearing
-
-1. **Network telemetry may not have been enabled.** Rule 100102 cannot alert unless Sysmon writes Event ID 3. The supplied Sysmon XML must be loaded into the running Sysmon service, and its `NetworkConnect` filter must include the process image.
-2. **The old test made only one request.** Rule 100103 uses `frequency=2`, `timeframe=300`, and the same `ProcessGuid`. The repaired test runs three HTTPS HEAD requests inside one `curl.exe` process so Sysmon can record multiple network events with the same GUID. Separate curl invocations have separate GUIDs and are not equivalent.
-3. **The old scheduled-task command match was too strict.** The original regex required `\schtasks.exe` inside the command line, but Windows may record only `schtasks.exe /Create`. The revised rule matches the executable name with or without a full path, and the test starts the explicit `System32\schtasks.exe` path.
-4. **The Sysmon EventChannel may not have reached Wazuh.** The Agent must collect `Microsoft-Windows-Sysmon/Operational`, be running, and be Active in the Dashboard.
-5. **The Manager may not have loaded the latest rules.** The installer merges the project rules into the existing Manager `local_rules.xml`, performs `wazuh-analysisd -t`, then runs `wazuh-logtest` for all three required rule IDs before restarting the Manager.
-6. **The Dashboard time range or index may be wrong.** Use the `wazuh-alerts-*` data view and a time range that includes the test. Search each `rule.id` separately.
 
 ## Requirements
 
@@ -119,9 +111,6 @@ rule.id:100108
 
 All three rules must be searched independently. The helper `100100` is intentionally hidden. If an alert is missing, run `Verify-RequiredRules.ps1` first. If local Sysmon evidence is missing, the fault is before Wazuh rule matching. If local evidence exists but the alert is absent, inspect Agent forwarding, Manager `ossec.log`, rule installation, and `wazuh-logtest` output.
 
-## Screenshots
-
-No screenshot image files were present in the three supplied uploads. I have not invented or inserted fake screenshots. After running the lab, put your genuine screenshots in `docs/screenshots/` and follow [`docs/screenshots/README.md`](docs/screenshots/README.md). The README checklist identifies the exact evidence to capture.
 
 ## Privacy and limits
 
