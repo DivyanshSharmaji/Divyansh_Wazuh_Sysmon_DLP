@@ -132,44 +132,6 @@ Divyansh_Wazuh_Sysmon_DLP/
 
 The `deployment/` directory is created locally by the deployment script and is intentionally excluded from Git. It contains the upstream Wazuh Docker checkout and runtime-generated files. Do not commit deployment data, certificates, private keys, logs, or local backups.
 
-## Screenshot evidence
-
-The project evidence is stored in [`ScreenShots-Project-Evidence/`](./ScreenShots-Project-Evidence/). The following gallery uses the standard filenames listed in the project's screenshot checklist. Keep the filenames and capitalisation the same, or update the image paths below to match the files in the folder.
-
-### 1. Wazuh Docker services
-
-![Wazuh Docker services](./ScreenShots-Project-Evidence/01-docker-services.png)
-
-### 2. Wazuh Windows Agent active
-
-![Wazuh Windows Agent active](./ScreenShots-Project-Evidence/02-wazuh-agent-active.png)
-
-### 3. Sysmon event collection
-
-![Sysmon Event Viewer evidence](./ScreenShots-Project-Evidence/03-sysmon-events.png)
-
-### 4. Custom alert – Rule 100102
-
-![Wazuh alert for rule 100102](./ScreenShots-Project-Evidence/04-rule-100102.png)
-
-### 5. Correlated alert – Rule 100103
-
-![Wazuh alert for rule 100103](./ScreenShots-Project-Evidence/05-rule-100103.png)
-
-### 6. Scheduled-task alert – Rule 100108
-
-![Wazuh alert for rule 100108](./ScreenShots-Project-Evidence/06-rule-100108.png)
-
-### 7. File Integrity Monitoring findings
-
-![Wazuh File Integrity Monitoring findings](./ScreenShots-Project-Evidence/07-fim-findings.png)
-
-### 8. Security Configuration Assessment policy
-
-![Wazuh SCA policy evidence](./ScreenShots-Project-Evidence/08-sca-policy.png)
-
-> Before publishing, make sure these filenames match the actual image files in `ScreenShots-Project-Evidence/`. GitHub resolves image paths relative to the repository root, and filenames are case-sensitive. Redact usernames, hostnames, public IP addresses, tokens, passwords, and other sensitive details from screenshots.
-
 ## Requirements
 
 - Windows 10/11 with Windows PowerShell 5.1 or later.
