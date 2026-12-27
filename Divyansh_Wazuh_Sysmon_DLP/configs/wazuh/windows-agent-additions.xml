@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Merge these nodes into the existing Windows Agent ossec.conf. Do not replace the full file. -->
+<ossec_config>
+  <localfile>
+    <location>Microsoft-Windows-Sysmon/Operational</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+  <syscheck>
+    <disabled>no</disabled>
+    <directories realtime="yes">C:\ProgramData\DLP-Lab\Sensitive</directories>
+  </syscheck>
+</ossec_config>

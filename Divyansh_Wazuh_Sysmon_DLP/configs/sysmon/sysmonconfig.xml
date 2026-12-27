@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Sysmon schemaversion="4.82">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <EventFiltering>
+    <!-- Empty exclude list records process creation events. -->
+    <ProcessCreate onmatch="exclude" />
+
+    <!-- Event ID 3: only these network-capable utilities are selected. -->
+    <RuleGroup name="DLP selected network utilities" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <Image condition="end with">\rclone.exe</Image>
+        <Image condition="end with">\curl.exe</Image>
+        <Image condition="end with">\powershell.exe</Image>
+      </NetworkConnect>
+    </RuleGroup>
+
+    <!-- Event ID 11: creation of sensitive or executable/script-like file types. -->
+    <RuleGroup name="DLP monitored file extensions" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="end with">.xlsx</TargetFilename>
+        <TargetFilename condition="end with">.pdf</TargetFilename>
+        <TargetFilename condition="end with">.zip</TargetFilename>
+        <TargetFilename condition="end with">.exe</TargetFilename>
+        <TargetFilename condition="end with">.dll</TargetFilename>
+        <TargetFilename condition="end with">.ps1</TargetFilename>
+        <TargetFilename condition="end with">.vbs</TargetFilename>
+        <TargetFilename condition="end with">.js</TargetFilename>
+        <TargetFilename condition="end with">.bat</TargetFilename>
+        <TargetFilename condition="end with">.cmd</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+
+    <!-- Events 12-14: USBSTOR and autorun Run-key registry activity. -->
+    <RuleGroup name="DLP USB and persistence registry paths" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <TargetObject condition="contains">\Enum\USBSTOR\</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\RunOnce</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

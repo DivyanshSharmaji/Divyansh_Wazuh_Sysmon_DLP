@@ -1,0 +1,31 @@
+# Local Wazuh Docker checkout, generated certificates and deployment data
+deployment/
+
+# Runtime lab data and logs
+DLP-Lab/
+*.log
+*.evtx
+*.jsonl
+*.tmp
+
+# Secrets and TLS material
+.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# Backups and old correction packages
+*.bak
+*.backup
+*.zip
+*.7z
+*.old
+
+# Windows/IDE noise
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

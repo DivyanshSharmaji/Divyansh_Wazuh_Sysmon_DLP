@@ -1,0 +1,33 @@
+policy:
+  id: "dlp_lab_keylogger_indicators"
+  file: "dlp_lab_keylogger_indicators.yml"
+  name: "DLP Lab - Keylogger Indicator Checks"
+  description: "Checks for the lab's known keylogger-simulation marker file and Run-key indicator. This is a narrow demonstration policy, not a complete malware signature scanner."
+  references:
+    - "https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/how-to-configure.html"
+
+requirements:
+  title: "Run only on Windows endpoints"
+  description: "Check the Windows product name before evaluating Windows-specific paths and registry locations."
+  condition: any
+  rules:
+    - 'r:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion -> ProductName -> r:^Windows'
+
+checks:
+  - id: 100001
+    title: "No known lab keylogger marker file is present in AppData Roaming"
+    description: "Looks for the harmless keylogger-detection-simulation.ps1 marker used by this lab."
+    rationale: "A script dropped in a user-writable Roaming location deserves investigation; the lab marker itself is not a keylogger."
+    remediation: "If this is the lab marker, remove it after the demonstration. For an unknown file, preserve evidence and investigate its hash, signer, parent process and origin."
+    condition: none
+    rules:
+      - 'f:__CURRENT_APPDATA__\DLP-Lab\keylogger-detection-simulation.ps1'
+
+  - id: 100002
+    title: "No lab keylogger persistence marker exists in the interactive user's Run key"
+    description: "Looks for the dedicated DLP_LAB_KEYLOGGER_SIMULATION registry value."
+    rationale: "Run-key changes can establish logon persistence; this check watches only the lab-specific marker value."
+    remediation: "Remove the lab marker value after evidence is collected. Investigate any real unauthorized autorun value before removal."
+    condition: none
+    rules:
+      - 'r:HKEY_USERS\__CURRENT_USER_SID__\Software\Microsoft\Windows\CurrentVersion\Run -> DLP_LAB_KEYLOGGER_SIMULATION'
